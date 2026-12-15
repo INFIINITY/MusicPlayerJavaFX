@@ -7,10 +7,18 @@ import okhttp3.Response;
 import java.io.IOException;
 
 public class DeezerService {
-    private static final String API_KEY = "dc2f31cdb3mshf1cdbeb63da2320p1e6815jsn60a1e28fb3d7";
+    // The RapidAPI key is read from the RAPIDAPI_KEY environment variable, never stored in the code
+    private static final String API_KEY = System.getenv("RAPIDAPI_KEY");
     private final OkHttpClient client = new OkHttpClient();
 
+    private static void requireApiKey() throws IOException {
+        if (API_KEY == null || API_KEY.isBlank()) {
+            throw new IOException("RAPIDAPI_KEY environment variable is not set");
+        }
+    }
+
     public String getDeezerInfo() throws IOException {
+        requireApiKey();
         Request request = new Request.Builder()
                 .url("https://deezerdevs-deezer.p.rapidapi.com/infos")
                 .get()
@@ -25,6 +33,7 @@ public class DeezerService {
     }
 
     public String searchTracks(String query) throws IOException {
+        requireApiKey();
         Request request = new Request.Builder()
                 .url("https://deezerdevs-deezer.p.rapidapi.com/search?q=" + query)
                 .get()
