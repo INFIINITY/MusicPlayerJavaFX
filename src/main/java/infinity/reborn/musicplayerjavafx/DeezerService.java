@@ -5,6 +5,8 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 public class DeezerService {
     // The RapidAPI key is read from the RAPIDAPI_KEY environment variable, never stored in the code
@@ -35,7 +37,7 @@ public class DeezerService {
     public String searchTracks(String query) throws IOException {
         requireApiKey();
         Request request = new Request.Builder()
-                .url("https://deezerdevs-deezer.p.rapidapi.com/search?q=" + query)
+                .url("https://deezerdevs-deezer.p.rapidapi.com/search?q=" + URLEncoder.encode(query, StandardCharsets.UTF_8))
                 .get()
                 .addHeader("X-RapidAPI-Key", API_KEY)
                 .addHeader("X-RapidAPI-Host", "deezerdevs-deezer.p.rapidapi.com")
